@@ -36,17 +36,20 @@ export default function ParallaxBackground({
       <View style={[styles.haze, { top: groundY - 70, height: 70 }]} />
       <View style={[styles.sun, { top: Math.max(12, viewHeight * 0.1) }]} />
 
-      {cloudOffsets.map((left) => (
-        <View key={`cloud-${left}`} style={[styles.cloud, { left: left + 24, top: 28 }]}>
+      {cloudOffsets.map((left, index) => (
+        <View
+          key={`cloud-${index}`}
+          style={[styles.cloud, { left: left + 24, top: 28 }]}
+        >
           <View style={styles.cloudPuffSmall} />
           <View style={styles.cloudPuff} />
           <View style={styles.cloudPuffSmall} />
         </View>
       ))}
 
-      {mountainOffsets.map((left) => (
+      {mountainOffsets.map((left, index) => (
         <View
-          key={`mountain-${left}`}
+          key={`mountain-${index}`}
           style={[
             styles.mountain,
             { left: left + 30, top: groundY - 78 },
@@ -54,8 +57,8 @@ export default function ParallaxBackground({
         />
       ))}
 
-      {hillOffsets.map((left) => (
-        <View key={`hill-${left}`} style={{ left }}>
+      {hillOffsets.map((left, index) => (
+        <View key={`hill-${index}`} style={{ left }}>
           <View style={[styles.hill, { top: groundY - 48 }]} />
           <View style={[styles.hillSmall, { top: groundY - 30 }]} />
         </View>

@@ -206,7 +206,7 @@ export function createGameEngine(): GameEngine {
   };
 
   const update = (dt: number) => {
-    if (state.status !== "playing" || dt <= 0) return;
+    if (state.status !== "playing" || !Number.isFinite(dt) || dt <= 0) return;
 
     state.elapsed += dt;
     const input = state.input;

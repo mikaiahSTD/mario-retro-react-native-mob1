@@ -31,7 +31,7 @@ export default function GameScreen() {
   return (
     <View style={styles.root}>
       <View style={styles.bezel}>
-        <View style={styles.viewport} onLayout={handleLayout}>
+        <View style={styles.viewport} onLayout={handleLayout} testID="game-viewport">
           <ParallaxBackground
             cameraX={cameraX}
             viewWidth={viewWidth}

@@ -30,6 +30,20 @@ src/
 `src/game/engine.ts` owns the physics and the AABB collision detection; the
 React layer only feeds it input and renders the snapshot it returns.
 
+## Tests
+
+```bash
+npm test              # run the Jest suite
+npm run test:coverage # run it with a coverage report
+```
+
+The engine and level data are tested headlessly (movement speeds, jump
+buffering, collisions, hazards, pits, camera and a scripted runner that clears
+the whole course), while the React Native Testing Library covers the D-pad,
+A/B buttons, HUD, overlay, level culling, parallax tiling and the
+`requestAnimationFrame` game loop. Coverage is reported against everything in
+`src/` and enforced at 80% for statements, branches, functions and lines.
+
 ## Get started
 
 1. Install dependencies
@@ -66,7 +80,6 @@ This command will move the starter code to the **example** directory and create 
 ### Other setup steps
 
 - To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
 - Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
 ## Learn more

@@ -20,7 +20,14 @@ export function useGameEngine() {
       const dt = lastTime === 0 ? 0 : Math.min((now - lastTime) / 1000, 1 / 30);
       lastTime = now;
       engine.update(dt);
-      setSnapshot(engine.getSnapshot());
+      const next = engine.getSnapshot();
+      // Once the run is over the snapshot no longer changes, so keep the
+      // previous object and skip the whole view tree re-rendering every frame.
+      setSnapshot((current) =>
+        current.status !== "playing" && current.status === next.status
+          ? current
+          : next,
+      );
       frame = requestAnimationFrame(tick);
     };
 
