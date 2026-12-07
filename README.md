@@ -1,6 +1,34 @@
-# Welcome to your Expo app 👋
+# Retro Runner (mob1-exo1)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A small 2D retro platformer built with Expo + React Native. No game engine: the
+loop runs on `requestAnimationFrame` and the world is drawn with plain views.
+
+## How to play
+
+| Control | Action |
+| --- | --- |
+| D-pad ◀ ▶ | Walk left / right |
+| D-pad ▲ | Jump |
+| D-pad ▼ | Crouch, fast fall |
+| Button **B** (hold) | Run |
+| Button **A** | Jump (also restarts after a game over) |
+| **A + B** | Run jump (higher and longer) |
+
+Reach the flag at the end of the course. Pipes and bricks stop you, blocks can
+be jumped on top of, spikes and pits end the run.
+
+## Project layout
+
+```
+src/
+  app/          Expo Router screens
+  components/   Game screen, player, level, background, HUD, controls
+  game/         Framework free game logic (engine, level data, constants)
+  theme.ts      Retro palette and fonts
+```
+
+`src/game/engine.ts` owns the physics and the AABB collision detection; the
+React layer only feeds it input and renders the snapshot it returns.
 
 ## Get started
 
