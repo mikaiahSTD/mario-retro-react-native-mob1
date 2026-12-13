@@ -1,38 +1,59 @@
 import { memo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { PALETTE } from "@/theme";
+import { PALETTE, SHELL } from "@/theme";
 import type { FaceButton } from "@/game/types";
 
 interface ABBButtonProps {
   onFaceChange?: (button: FaceButton, pressed: boolean) => void;
+  /** Diameter of each round button. */
+  size?: number;
 }
 
 interface FaceActionButtonProps {
   label: FaceButton;
   color: string;
+  size: number;
   onPress: (pressed: boolean) => void;
 }
 
-function FaceActionButton({ label, color, onPress }: FaceActionButtonProps) {
+const DEFAULT_SIZE = 62;
+
+function FaceActionButton({
+  label,
+  color,
+  size,
+  onPress,
+}: FaceActionButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`Button ${label}`}
       onPressIn={() => onPress(true)}
       onPressOut={() => onPress(false)}
+      hitSlop={4}
       style={({ pressed }) => [
         styles.face,
-        { backgroundColor: color },
+        {
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          backgroundColor: color,
+        },
         pressed && styles.facePressed,
       ]}
     >
-      <Text style={styles.faceLabel}>{label}</Text>
+      <Text style={[styles.faceLabel, { fontSize: Math.round(size * 0.36) }]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
 
-/** A jumps (and restarts), B runs. Holding both runs and jumps. */
-function ABBButton({ onFaceChange }: ABBButtonProps) {
+/**
+ * Game Boy style A/B pair laid out on a diagonal: A sits high on the right,
+ * B low on the left. A jumps (and restarts), B runs; holding both run jumps.
+ */
+function ABBButton({ onFaceChange, size = DEFAULT_SIZE }: ABBButtonProps) {
   const [pressed, setPressed] = useState({ a: false, b: false });
   const combined = pressed.a && pressed.b;
 
@@ -42,14 +63,31 @@ function ABBButton({ onFaceChange }: ABBButtonProps) {
   };
 
   return (
-    <View style={styles.cluster}>
+    <View
+      style={{ width: size * 2, height: Math.round(size * 1.7) }}
+      accessibilityRole="none"
+    >
       {combined ? (
         <View style={styles.comboBadge}>
           <Text style={styles.comboLabel}>AB</Text>
         </View>
       ) : null}
-      <FaceActionButton label="B" color={PALETTE.pants} onPress={handle("B")} />
-      <FaceActionButton label="A" color={PALETTE.shirt} onPress={handle("A")} />
+      <View style={[styles.slot, { left: size, top: 0 }]}>
+        <FaceActionButton
+          label="A"
+          color={PALETTE.shirt}
+          size={size}
+          onPress={handle("A")}
+        />
+      </View>
+      <View style={[styles.slot, { left: 0, top: Math.round(size * 0.7) }]}>
+        <FaceActionButton
+          label="B"
+          color={PALETTE.pants}
+          size={size}
+          onPress={handle("B")}
+        />
+      </View>
     </View>
   );
 }
@@ -57,20 +95,16 @@ function ABBButton({ onFaceChange }: ABBButtonProps) {
 export default memo(ABBButton);
 
 const styles = StyleSheet.create({
-  cluster: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+  slot: {
+    position: "absolute",
   },
   face: {
-    width: 62,
-    height: 62,
-    marginLeft: 12,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 31,
     borderWidth: 3,
-    borderColor: "#111827",
+    borderColor: SHELL.faceEdge,
     borderBottomWidth: 6,
+    borderBottomColor: SHELL.faceShadow,
   },
   facePressed: {
     borderBottomWidth: 3,
@@ -78,14 +112,13 @@ const styles = StyleSheet.create({
   },
   faceLabel: {
     color: PALETTE.text,
-    fontSize: 22,
     fontWeight: "bold",
     includeFontPadding: false,
   },
   comboBadge: {
     position: "absolute",
-    top: -18,
-    right: 10,
+    left: 0,
+    top: 2,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,

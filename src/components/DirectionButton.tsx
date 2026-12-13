@@ -1,67 +1,114 @@
 import { memo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { PALETTE } from "@/theme";
+import { SHELL } from "@/theme";
 import type { Direction } from "@/game/types";
 
 interface DirectionButtonProps {
   onDirectionChange?: (direction: Direction, pressed: boolean) => void;
+  /** Width and height of the plastic cross. */
+  size?: number;
 }
 
-interface PadButtonProps {
+interface Arm {
   direction: Direction;
   glyph: string;
-  position: "up" | "left" | "right" | "down";
-  onPress: (pressed: boolean) => void;
+  left: number;
+  top: number;
 }
 
-const BUTTON_SIZE = 52;
+const DEFAULT_SIZE = 156;
 
-function PadButton({ direction, glyph, position, onPress }: PadButtonProps) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`Move ${direction}`}
-      onPressIn={() => onPress(true)}
-      onPressOut={() => onPress(false)}
-      style={({ pressed }) => [
-        styles.button,
-        styles[position],
-        pressed && styles.buttonPressed,
-      ]}
-    >
-      <Text style={styles.glyph}>{glyph}</Text>
-    </Pressable>
-  );
+function buildArms(size: number): Arm[] {
+  const arm = size / 3;
+  return [
+    { direction: "up", glyph: "▲", left: arm, top: 0 },
+    { direction: "left", glyph: "◀", left: 0, top: arm },
+    { direction: "right", glyph: "▶", left: arm * 2, top: arm },
+    { direction: "down", glyph: "▼", left: arm, top: arm * 2 },
+  ];
 }
 
-/** Classic four way pad driving the character movement. */
-function DirectionButton({ onDirectionChange }: DirectionButtonProps) {
+/**
+ * Classic cross shaped D-pad: a single plastic slab with four pressable arms.
+ * Sizes are derived from the `size` prop so it stays usable on small screens.
+ */
+function DirectionButton({
+  onDirectionChange,
+  size = DEFAULT_SIZE,
+}: DirectionButtonProps) {
+  const arm = size / 3;
+  const corner = Math.max(6, arm * 0.28);
+  const glyphSize = Math.max(10, Math.round(size * 0.1));
+
   return (
-    <View style={styles.pad}>
-      <PadButton
-        direction="up"
-        glyph="▲"
-        position="up"
-        onPress={(pressed) => onDirectionChange?.("up", pressed)}
+    <View style={[styles.pad, { width: size, height: size }]}>
+      {/* A slightly larger dark cross peeking out gives the slab an edge. */}
+      <View
+        style={[
+          styles.outline,
+          {
+            left: arm - 2,
+            top: -2,
+            width: arm + 4,
+            height: size + 4,
+            borderRadius: corner + 2,
+          },
+        ]}
       />
-      <PadButton
-        direction="left"
-        glyph="◀"
-        position="left"
-        onPress={(pressed) => onDirectionChange?.("left", pressed)}
+      <View
+        style={[
+          styles.outline,
+          {
+            left: -2,
+            top: arm - 2,
+            width: size + 4,
+            height: arm + 4,
+            borderRadius: corner + 2,
+          },
+        ]}
       />
-      <PadButton
-        direction="right"
-        glyph="▶"
-        position="right"
-        onPress={(pressed) => onDirectionChange?.("right", pressed)}
+      {/* Two overlapping bars make the plus shape; the arms sit on top. */}
+      <View
+        style={[
+          styles.slab,
+          { left: arm, top: 0, width: arm, height: size, borderRadius: corner },
+        ]}
       />
-      <PadButton
-        direction="down"
-        glyph="▼"
-        position="down"
-        onPress={(pressed) => onDirectionChange?.("down", pressed)}
+      <View
+        style={[
+          styles.slab,
+          { left: 0, top: arm, width: size, height: arm, borderRadius: corner },
+        ]}
       />
+      <View
+        style={[
+          styles.hub,
+          {
+            left: arm + arm * 0.16,
+            top: arm + arm * 0.16,
+            width: arm * 0.68,
+            height: arm * 0.68,
+            borderRadius: arm * 0.34,
+          },
+        ]}
+      />
+
+      {buildArms(size).map(({ direction, glyph, left, top }) => (
+        <Pressable
+          key={direction}
+          accessibilityRole="button"
+          accessibilityLabel={`Move ${direction}`}
+          onPressIn={() => onDirectionChange?.(direction, true)}
+          onPressOut={() => onDirectionChange?.(direction, false)}
+          style={({ pressed }) => [
+            styles.arm,
+            { left, top, width: arm, height: arm, borderRadius: corner },
+            pressed && styles.armPressed,
+          ]}
+        >
+          <Text style={[styles.glyph, { fontSize: glyphSize }]}>{glyph}</Text>
+        </Pressable>
+      ))}
     </View>
   );
 }
@@ -70,46 +117,32 @@ export default memo(DirectionButton);
 
 const styles = StyleSheet.create({
   pad: {
-    width: BUTTON_SIZE * 3,
-    height: BUTTON_SIZE * 3,
+    position: "relative",
   },
-  button: {
+  slab: {
     position: "absolute",
-    width: BUTTON_SIZE,
-    height: BUTTON_SIZE,
+    backgroundColor: SHELL.pad,
+  },
+  outline: {
+    position: "absolute",
+    backgroundColor: SHELL.padEdge,
+  },
+  hub: {
+    position: "absolute",
+    backgroundColor: SHELL.padTop,
+    borderWidth: 1,
+    borderColor: SHELL.padEdge,
+  },
+  arm: {
+    position: "absolute",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: "#111827",
-    backgroundColor: "#3b4a63",
-    borderBottomWidth: 4,
-    borderBottomColor: "#111827",
   },
-  buttonPressed: {
-    backgroundColor: "#26334d",
-    borderBottomWidth: 2,
-    transform: [{ translateY: 2 }],
-  },
-  up: {
-    left: BUTTON_SIZE,
-    top: 0,
-  },
-  left: {
-    left: 0,
-    top: BUTTON_SIZE,
-  },
-  right: {
-    left: BUTTON_SIZE * 2,
-    top: BUTTON_SIZE,
-  },
-  down: {
-    left: BUTTON_SIZE,
-    top: BUTTON_SIZE * 2,
+  armPressed: {
+    backgroundColor: SHELL.padPressed,
   },
   glyph: {
-    color: PALETTE.text,
-    fontSize: 18,
+    color: SHELL.brand,
     fontWeight: "bold",
     includeFontPadding: false,
   },

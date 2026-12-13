@@ -13,9 +13,15 @@ loop runs on `requestAnimationFrame` and the world is drawn with plain views.
 | Button **B** (hold) | Run |
 | Button **A** | Jump (also restarts after a game over) |
 | **A + B** | Run jump (higher and longer) |
+| **RESET** | Start the course again from the beginning |
 
 Reach the flag at the end of the course. Pipes and bricks stop you, blocks can
 be jumped on top of, spikes and pits end the run.
+
+The screen is framed in a handheld shell: a status bar with the power LED,
+the 4:3 LCD, a cross shaped D-pad on the left and the diagonal A/B pair on the
+right. The screen shrinks to fit whatever space is left, so the controls stay
+visible on short and narrow screens.
 
 ## Project layout
 
