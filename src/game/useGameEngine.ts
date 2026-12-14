@@ -2,10 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { createGameEngine } from "./engine";
 import type { Direction, FaceButton, GameSnapshot } from "./types";
 
-/**
- * Drives the game engine with a requestAnimationFrame loop and exposes the
- * current frame to the view layer.
- */
 export function useGameEngine() {
   const [engine] = useState(createGameEngine);
   const [snapshot, setSnapshot] = useState<GameSnapshot>(() =>

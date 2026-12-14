@@ -24,10 +24,6 @@ export interface Hazard {
   height: number;
 }
 
-/**
- * The course is laid out so that every obstacle is spaced further apart than
- * a running jump (about 165 units) can cover, which keeps every leap fair.
- */
 export const GROUND_SEGMENTS: GroundSegment[] = [
   { x: 0, width: 620 },
   { x: 690, width: 410 },

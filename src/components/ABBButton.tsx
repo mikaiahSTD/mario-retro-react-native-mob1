@@ -49,10 +49,6 @@ function FaceActionButton({
   );
 }
 
-/**
- * Game Boy style A/B pair laid out on a diagonal: A sits high on the right,
- * B low on the left. A jumps (and restarts), B runs; holding both run jumps.
- */
 function ABBButton({ onFaceChange, size = DEFAULT_SIZE }: ABBButtonProps) {
   const [pressed, setPressed] = useState({ a: false, b: false });
   const combined = pressed.a && pressed.b;

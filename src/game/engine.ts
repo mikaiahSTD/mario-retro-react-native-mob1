@@ -1,12 +1,12 @@
 import { PLAYER, WORLD } from "./constants";
 import { BLOCKS, GOAL_X, GROUND_SEGMENTS, HAZARDS, START_X } from "./level";
 import type {
-    Direction,
-    FaceButton,
-    GameSnapshot,
-    GameStatus,
-    PlayerPose,
-    Rect,
+  Direction,
+  FaceButton,
+  GameSnapshot,
+  GameStatus,
+  PlayerPose,
+  Rect,
 } from "./types";
 
 const clamp = (value: number, min: number, max: number) =>
@@ -67,10 +67,6 @@ export interface GameEngine {
   getSnapshot(): GameSnapshot;
 }
 
-/**
- * Framework free game logic: movement, AABB collisions, camera and score.
- * The React layer only feeds it input and reads a snapshot every frame.
- */
 export function createGameEngine(): GameEngine {
   const state: EngineState = {
     status: "playing",

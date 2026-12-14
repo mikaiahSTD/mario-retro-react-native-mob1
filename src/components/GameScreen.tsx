@@ -3,11 +3,11 @@ import { useGameEngine } from "@/game/useGameEngine";
 import { PALETTE, RETRO_FONT, SHELL } from "@/theme";
 import { useCallback, useState } from "react";
 import {
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
-    type LayoutChangeEvent,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
 } from "react-native";
 import ABBButton from "./ABBButton";
 import DirectionButton from "./DirectionButton";
@@ -20,10 +20,6 @@ import Player from "./Player";
 
 const VIEW_ASPECT = 4 / 3;
 
-/**
- * Control size before the device has been measured. The same value is used on
- * the server and on the first client render, which keeps hydration identical.
- */
 const DEFAULT_PAD_SIZE = 148;
 
 

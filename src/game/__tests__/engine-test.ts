@@ -65,10 +65,6 @@ function crossFirstPit(engine: GameEngine) {
 
 type Threat = { x: number; lead: number };
 
-/**
- * Obstacles that must be jumped while running right. Pits are approached a bit
- * earlier than pipes so the player lands with room to jump again.
- */
 function buildThreats(jumpHazards: boolean): Threat[] {
   const pits = GROUND_SEGMENTS.slice(0, -1).map((segment) => ({
     x: segment.x + segment.width,

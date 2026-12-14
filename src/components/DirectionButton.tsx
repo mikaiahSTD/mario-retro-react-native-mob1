@@ -28,10 +28,6 @@ function buildArms(size: number): Arm[] {
   ];
 }
 
-/**
- * Classic cross shaped D-pad: a single plastic slab with four pressable arms.
- * Sizes are derived from the `size` prop so it stays usable on small screens.
- */
 function DirectionButton({
   onDirectionChange,
   size = DEFAULT_SIZE,

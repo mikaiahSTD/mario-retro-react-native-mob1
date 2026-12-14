@@ -36,10 +36,6 @@ export const PALETTE = {
   textMuted: "#94a3b8",
 } as const;
 
-/**
- * Colours of the handheld shell around the screen. Kept apart from the game
- * palette so the plastic body can stay neutral while the world is colourful.
- */
 export const SHELL = {
   
   backdrop: "#05080f",
