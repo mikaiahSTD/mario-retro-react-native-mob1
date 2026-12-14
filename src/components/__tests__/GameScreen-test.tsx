@@ -1,6 +1,7 @@
 import { act, fireEvent, render } from "@testing-library/react-native";
-import { StyleSheet, type ViewStyle } from "react-native";
+import type { ViewStyle } from "react-native";
 import GameScreen from "../GameScreen";
+import { styleFromUnknown } from "./json";
 
 jest.useFakeTimers();
 
@@ -35,17 +36,20 @@ async function deviceLayout(
 const armWidth = (
   screen: Awaited<ReturnType<typeof render>>,
   label: string,
-): number =>
-  (StyleSheet.flatten(
-    screen.getByLabelText(label).props.style as ViewStyle,
-  ) as ViewStyle).width as number;
+): number => {
+  const width = styleFromUnknown(
+    screen.getByLabelText(label).props["style"],
+  ).width;
+  if (typeof width !== "number") {
+    throw new Error(`Expected ${label} to have a numeric width`);
+  }
+  return width;
+};
 
 const viewportStyle = (
   screen: Awaited<ReturnType<typeof render>>,
 ): ViewStyle =>
-  (StyleSheet.flatten(
-    screen.getByTestId("game-screen").props.style as ViewStyle,
-  ) ?? {}) as ViewStyle;
+  styleFromUnknown(screen.getByTestId("game-screen").props["style"]);
 
 describe("<GameScreen />", () => {
   afterEach(() => {

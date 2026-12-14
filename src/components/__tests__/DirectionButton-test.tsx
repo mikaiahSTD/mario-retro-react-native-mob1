@@ -1,8 +1,8 @@
 import { fireEvent, render } from "@testing-library/react-native";
-import { StyleSheet, type ViewStyle } from "react-native";
+import type { ViewStyle } from "react-native";
 import DirectionButton from "../DirectionButton";
 import type { Direction } from "@/game/types";
-import { treeOf } from "./json";
+import { styleFromUnknown, treeOf } from "./json";
 
 const buttons: [Direction, string][] = [
   ["up", "Move up"],
@@ -15,9 +15,7 @@ const styleOfLabel = (
   screen: Awaited<ReturnType<typeof render>>,
   label: string,
 ): ViewStyle =>
-  (StyleSheet.flatten(
-    screen.getByLabelText(label).props.style as ViewStyle,
-  ) ?? {}) as ViewStyle;
+  styleFromUnknown(screen.getByLabelText(label).props["style"]);
 
 describe("<DirectionButton />", () => {
   test.each(buttons)("reports %s presses and releases", async (direction, label) => {
@@ -53,7 +51,7 @@ describe("<DirectionButton />", () => {
   test("lays the four arms out as a connected cross", async () => {
     const screen = await render(<DirectionButton size={120} />);
 
-    expect(StyleSheet.flatten(treeOf(screen).props.style as ViewStyle)).toMatchObject({
+    expect(styleFromUnknown(treeOf(screen).props["style"])).toMatchObject({
       width: 120,
       height: 120,
     });

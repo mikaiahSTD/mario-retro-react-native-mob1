@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import ParallaxBackground from "../ParallaxBackground";
-import { findStyles, treeOf, type Screen } from "./json";
+import { findStyles, firstStyle, treeOf, type Screen } from "./json";
 
 const cloudLefts = (screen: Screen) =>
   findStyles(treeOf(screen), (style) => style.width === 54).map(
@@ -56,7 +56,9 @@ describe("<ParallaxBackground />", () => {
 
   test("keeps decorations above the floor and the sun on screen", async () => {
     const screen = await renderBackground(0, 800, 100);
-    const sun = findStyles(treeOf(screen), (style) => style.width === 38)[0];
+    const sun = firstStyle(
+      findStyles(treeOf(screen), (style) => style.width === 38),
+    );
     const hills = findStyles(treeOf(screen), (style) => style.width === 150);
 
     

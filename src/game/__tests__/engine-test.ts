@@ -10,10 +10,19 @@ const GROUND_Y = VIEW_HEIGHT - WORLD.groundThickness;
 const FLOOR_Y = GROUND_Y - PLAYER.height;
 const DT = 1 / 60;
 
+function required<T>(value: T | undefined, description: string): T {
+  if (value === undefined) throw new Error(`Expected ${description}`);
+  return value;
+}
 
-const HIGH_BRICK = BLOCKS[1];
-const LOW_BRICK = BLOCKS[0];
-const FIRST_PIPE = BLOCKS.find((block) => block.kind === "pipe")!;
+const HIGH_BRICK = required(BLOCKS[1], "a high brick");
+const LOW_BRICK = required(BLOCKS[0], "a low brick");
+const FIRST_PIPE = required(
+  BLOCKS.find((block) => block.kind === "pipe"),
+  "a pipe",
+);
+const FIRST_GROUND = required(GROUND_SEGMENTS[0], "a ground segment");
+const FIRST_HAZARD = required(HAZARDS[0], "a hazard");
 
 const snap = (engine: GameEngine): GameSnapshot => engine.getSnapshot();
 
@@ -489,10 +498,10 @@ describe("collisions and hazards", () => {
     const snapshot = snap(engine);
     expect(snapshot.status).toBe("gameover");
     expect(snapshot.player.x).toBeGreaterThan(
-      GROUND_SEGMENTS[0].x + GROUND_SEGMENTS[0].width - PLAYER.width,
+      FIRST_GROUND.x + FIRST_GROUND.width - PLAYER.width,
     );
     expect(snapshot.best).toBeGreaterThanOrEqual(
-      Math.floor(GROUND_SEGMENTS[0].width / WORLD.unitsPerMeter),
+      Math.floor(FIRST_GROUND.width / WORLD.unitsPerMeter),
     );
   });
 
@@ -547,7 +556,7 @@ describe("collisions and hazards", () => {
     const engine = runBot(false);
     const snapshot = snap(engine);
 
-    const spikes = HAZARDS[0];
+    const spikes = FIRST_HAZARD;
     expect(snapshot.status).toBe("gameover");
     expect(snapshot.player.x).toBeGreaterThan(spikes.x - PLAYER.width);
     expect(snapshot.player.x).toBeLessThan(spikes.x);

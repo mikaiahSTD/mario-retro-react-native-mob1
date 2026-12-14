@@ -3,7 +3,7 @@ import { PALETTE } from "@/theme";
 import { render } from "@testing-library/react-native";
 import type { ViewStyle } from "react-native";
 import Level from "../Level";
-import { countNodes, findStyles, treeOf } from "./json";
+import { countNodes, findStyles, firstStyle, treeOf } from "./json";
 
 const GROUND_Y = 560;
 
@@ -28,7 +28,9 @@ describe("<Level />", () => {
 
     expect(findStyles(tree, (style) => style.width === 730)).toHaveLength(0);
     expect(findStyles(tree, (style) => style.width === 84)).toHaveLength(1);
-    expect(findStyles(tree, (style) => style.width === 26)[0].left).toBe(GOAL_X);
+    expect(firstStyle(findStyles(tree, (style) => style.width === 26)).left).toBe(
+      GOAL_X,
+    );
   });
 
   test("culls everything but the goal once the camera is past the level", async () => {
@@ -39,7 +41,9 @@ describe("<Level />", () => {
     expect(findStyles(tree, (style) => style.borderLeftWidth === 5)).toHaveLength(0);
 
     
-    expect(findStyles(tree, (style) => style.width === 26)[0].left).toBe(GOAL_X - 3000);
+    expect(firstStyle(findStyles(tree, (style) => style.width === 26)).left).toBe(
+      GOAL_X - 3000,
+    );
     expect(countNodes(tree)).toBe(5);
   });
 
@@ -52,7 +56,7 @@ describe("<Level />", () => {
       (style) => style.backgroundColor === PALETTE.plank,
     );
     expect(planks).toHaveLength(1);
-    expect(planks[0].left).toBe(900 - 800);
+    expect(firstStyle(planks).left).toBe(900 - 800);
 
     const pipes = findStyles(tree, (style) => style.width === 52);
     expect(pipes).toHaveLength(2);
@@ -60,9 +64,9 @@ describe("<Level />", () => {
     
     const spikes = findStyles(tree, (style) => style.borderLeftWidth === 5);
     expect(spikes).toHaveLength(4);
-    expect(spikes[0].borderBottomWidth).toBe(16);
+    expect(firstStyle(spikes).borderBottomWidth).toBe(16);
 
-    expect(findStyles(tree, (style) => style.width === 26)[0].left).toBe(
+    expect(firstStyle(findStyles(tree, (style) => style.width === 26)).left).toBe(
       GOAL_X - 800,
     );
   });
@@ -71,6 +75,6 @@ describe("<Level />", () => {
     const floors = await stylesMatching(800, (style) => style.width === 730);
 
     expect(floors).toHaveLength(1);
-    expect(floors[0].left).toBe(1170 - 800);
+    expect(firstStyle(floors).left).toBe(1170 - 800);
   });
 });

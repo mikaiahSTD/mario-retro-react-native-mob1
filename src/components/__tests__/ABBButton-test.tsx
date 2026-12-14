@@ -1,15 +1,13 @@
 import { fireEvent, render } from "@testing-library/react-native";
-import { StyleSheet, type ViewStyle } from "react-native";
+import type { ViewStyle } from "react-native";
 import ABBButton from "../ABBButton";
-import { findStyles, treeOf } from "./json";
+import { findStyles, styleFromUnknown, treeOf } from "./json";
 
 const styleOfLabel = (
   screen: Awaited<ReturnType<typeof render>>,
   label: string,
 ): ViewStyle =>
-  (StyleSheet.flatten(
-    screen.getByLabelText(label).props.style as ViewStyle,
-  ) ?? {}) as ViewStyle;
+  styleFromUnknown(screen.getByLabelText(label).props["style"]);
 
 describe("<ABBButton />", () => {
   test("reports A and B presses and releases", async () => {

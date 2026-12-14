@@ -22,10 +22,8 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
+# package manager logs
+pnpm-debug.log*
 
 # macOS
 .DS_Store

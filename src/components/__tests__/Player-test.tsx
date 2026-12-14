@@ -1,7 +1,8 @@
 import { render } from "@testing-library/react-native";
-import { StyleSheet, type ViewStyle } from "react-native";
+import type { ViewStyle } from "react-native";
 import Player from "../Player";
 import type { PlayerPose } from "@/game/types";
+import { styleFromUnknown } from "./json";
 
 const poses: PlayerPose[] = ["idle", "walk", "run", "jump", "crouch"];
 
@@ -10,7 +11,7 @@ type Screen = Awaited<ReturnType<typeof render>>;
 function rootStyle(screen: Screen): ViewStyle {
   const tree = screen.toJSON();
   if (!tree) throw new Error("Player rendered nothing");
-  return StyleSheet.flatten(tree.props.style) as ViewStyle;
+  return styleFromUnknown(tree.props["style"]);
 }
 
 describe("<Player />", () => {

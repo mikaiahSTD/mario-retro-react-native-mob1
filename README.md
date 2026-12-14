@@ -1,7 +1,17 @@
-# Retro Runner (mob1-exo1)
+# Retro Runner (mario-retro-react-native-mob1)
 
 A small 2D retro platformer built with Expo + React Native. No game engine: the
 loop runs on `requestAnimationFrame` and the world is drawn with plain views.
+
+## Requirements
+
+- Node.js 22.13 or newer (the minimum supported by Expo SDK 58)
+- pnpm 11.20.0 (pinned in `package.json`)
+
+Use pnpm for every dependency operation. Do not use npm or Yarn: this project
+tracks its dependency graph with `pnpm-lock.yaml`. When installing in CI, use
+`pnpm install --frozen-lockfile`. Keep `pnpm-workspace.yaml` committed; it
+records the native dependency build scripts approved by pnpm.
 
 ## How to play
 
@@ -19,7 +29,7 @@ Reach the flag at the end of the course. Pipes and bricks stop you, blocks can
 be jumped on top of, spikes and pits end the run.
 
 The screen is framed in a handheld shell: a status bar with the power LED,
-the 4:3 LCD, a cross shaped D-pad on the left and the diagonal A/B pair on the
+the 4:3 LCD, a cross-shaped D-pad on the left and the diagonal A/B pair on the
 right. The screen shrinks to fit whatever space is left, so the controls stay
 visible on short and narrow screens.
 
@@ -29,7 +39,7 @@ visible on short and narrow screens.
 src/
   app/          Expo Router screens
   components/   Game screen, player, level, background, HUD, controls
-  game/         Framework free game logic (engine, level data, constants)
+  game/         Framework-free game logic (engine, level data, constants)
   theme.ts      Retro palette and fonts
 ```
 
@@ -39,8 +49,8 @@ React layer only feeds it input and renders the snapshot it returns.
 ## Tests
 
 ```bash
-npm test              # run the Jest suite
-npm run test:coverage # run it with a coverage report
+pnpm test              # run the Jest suite
+pnpm test:coverage     # run it with a coverage report
 ```
 
 The engine and level data are tested headlessly (movement speeds, jump
@@ -55,38 +65,37 @@ A/B buttons, HUD, overlay, level culling, parallax tiling and the
 1. Install dependencies
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. Start the app
 
    ```bash
-   npx expo start
+   pnpm start
    ```
 
-In the output, you'll find options to open the app in a
+The Expo CLI output provides options to open the app in:
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
 - [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+You can start developing by editing the files inside the **src/app** directory.
+This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
+## Development checks
 
-When you're ready, run:
+Run the local quality checks before submitting changes:
 
 ```bash
-npm run reset-project
+pnpm check                  # type-check and lint the project
+pnpm test                   # run the Jest suite
+pnpm dlx expo-doctor@latest # validate Expo dependencies and configuration
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+See the Expo guides for [ESLint and Prettier](https://docs.expo.dev/guides/using-eslint/)
+and [TypeScript](https://docs.expo.dev/guides/typescript/) for more details.
 
 ## Learn more
 

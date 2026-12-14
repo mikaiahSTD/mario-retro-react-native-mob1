@@ -12,6 +12,17 @@ const runJumpReach = PLAYER.runSpeed * runJumpAirTime;
 const runJumpHeight =
   (PLAYER.runJumpVelocity * PLAYER.runJumpVelocity) / (2 * PLAYER.gravity);
 
+function required<T>(value: T | undefined, description: string): T {
+  if (value === undefined) throw new Error(`Expected ${description}`);
+  return value;
+}
+
+const FIRST_GROUND = required(GROUND_SEGMENTS[0], "a ground segment");
+const LAST_GROUND = required(
+  GROUND_SEGMENTS.at(-1),
+  "a final ground segment",
+);
+const LAST_HAZARD = required(HAZARDS.at(-1), "a final hazard");
 
 const onGround = (x: number, width: number) =>
   GROUND_SEGMENTS.some(
@@ -21,26 +32,37 @@ const onGround = (x: number, width: number) =>
 describe("level layout", () => {
   test("floor segments are ordered, positive and cover the level end to end", () => {
     expect(GROUND_SEGMENTS.length).toBeGreaterThan(1);
-    expect(GROUND_SEGMENTS[0].x).toBe(0);
+    expect(FIRST_GROUND.x).toBe(0);
 
     for (const segment of GROUND_SEGMENTS) {
       expect(segment.width).toBeGreaterThan(0);
     }
 
     for (let index = 1; index < GROUND_SEGMENTS.length; index += 1) {
-      const previous = GROUND_SEGMENTS[index - 1];
-      const current = GROUND_SEGMENTS[index];
+      const previous = required(
+        GROUND_SEGMENTS[index - 1],
+        "a previous ground segment",
+      );
+      const current = required(
+        GROUND_SEGMENTS[index],
+        "a current ground segment",
+      );
       expect(current.x).toBeGreaterThan(previous.x + previous.width);
     }
 
-    const last = GROUND_SEGMENTS[GROUND_SEGMENTS.length - 1];
-    expect(last.x + last.width).toBe(WORLD.levelLength);
+    expect(LAST_GROUND.x + LAST_GROUND.width).toBe(WORLD.levelLength);
   });
 
   test("every pit is narrower than a running jump", () => {
     for (let index = 1; index < GROUND_SEGMENTS.length; index += 1) {
-      const previous = GROUND_SEGMENTS[index - 1];
-      const current = GROUND_SEGMENTS[index];
+      const previous = required(
+        GROUND_SEGMENTS[index - 1],
+        "a previous ground segment",
+      );
+      const current = required(
+        GROUND_SEGMENTS[index],
+        "a current ground segment",
+      );
       const pit = current.x - (previous.x + previous.width);
 
       expect(pit).toBeGreaterThan(0);
@@ -96,7 +118,7 @@ describe("level layout", () => {
       expect(overlapsStart).toBe(false);
     }
 
-    expect(GOAL_X).toBeGreaterThan(HAZARDS[HAZARDS.length - 1].x);
+    expect(GOAL_X).toBeGreaterThan(LAST_HAZARD.x);
     expect(GOAL_X).toBeLessThanOrEqual(WORLD.levelLength - PLAYER.width);
     expect(onGround(GOAL_X - PLAYER.width, PLAYER.width)).toBe(true);
   });
