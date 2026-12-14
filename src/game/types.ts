@@ -6,7 +6,7 @@ export type GameStatus = "playing" | "gameover" | "clear";
 
 export type PlayerPose = "idle" | "walk" | "run" | "jump" | "crouch";
 
-/** Axis aligned box used for every collision test. */
+
 export interface Rect {
   x: number;
   y: number;
@@ -22,7 +22,7 @@ export interface PlayerSnapshot {
   walkPhase: number;
 }
 
-/** Immutable frame handed to the view layer. */
+
 export interface GameSnapshot {
   status: GameStatus;
   player: PlayerSnapshot;

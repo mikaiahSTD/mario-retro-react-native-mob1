@@ -1,7 +1,7 @@
-import { StyleSheet, View, type ViewStyle } from "react-native";
 import { PLAYER } from "@/game/constants";
-import { PALETTE } from "@/theme";
 import type { PlayerPose } from "@/game/types";
+import { PALETTE } from "@/theme";
+import { StyleSheet, View, type ViewStyle } from "react-native";
 
 interface PlayerProps {
   x: number;
@@ -11,7 +11,7 @@ interface PlayerProps {
   walkPhase: number;
 }
 
-/** Pixel style hero drawn with plain views so it stays dependency free. */
+
 export default function Player({
   x,
   y,

@@ -1,16 +1,16 @@
-import { createGameEngine, type GameEngine } from "../engine";
 import { PLAYER, WORLD } from "../constants";
+import { createGameEngine, type GameEngine } from "../engine";
 import { BLOCKS, GOAL_X, GROUND_SEGMENTS, HAZARDS, START_X } from "../level";
 import type { GameSnapshot } from "../types";
 
 const VIEW_WIDTH = 800;
 const VIEW_HEIGHT = 600;
 const GROUND_Y = VIEW_HEIGHT - WORLD.groundThickness;
-/** Top of a character standing on the floor. */
+
 const FLOOR_Y = GROUND_Y - PLAYER.height;
 const DT = 1 / 60;
 
-/** Brick at x=380: it sits `top` units above the floor. */
+
 const HIGH_BRICK = BLOCKS[1];
 const LOW_BRICK = BLOCKS[0];
 const FIRST_PIPE = BLOCKS.find((block) => block.kind === "pipe")!;
@@ -29,7 +29,7 @@ function stepFrames(engine: GameEngine, frames: number, dt = DT) {
   }
 }
 
-/** Advances the engine one frame at a time until `predicate` becomes true. */
+
 function stepUntil(
   engine: GameEngine,
   predicate: () => boolean,
@@ -42,7 +42,7 @@ function stepUntil(
   return predicate();
 }
 
-/** Holds right + B and clears the first pit, stopping the moment the player lands. */
+
 function crossFirstPit(engine: GameEngine) {
   engine.setDirection("right", true);
   engine.setFaceButton("B", true);
@@ -84,7 +84,7 @@ function buildThreats(jumpHazards: boolean): Threat[] {
   return [...pits, ...pipes, ...hazards].sort((a, b) => a.x - b.x);
 }
 
-/** Runs the level automatically, jumping every obstacle it is told about. */
+
 function runBot(jumpHazards: boolean, maxSeconds = 30): GameEngine {
   const engine = createEngine();
   engine.setDirection("right", true);
@@ -153,7 +153,7 @@ describe("engine setup", () => {
     const x = snap(engine).player.x;
     expect(x).toBeGreaterThan(START_X);
 
-    // Same size again: nothing must move or reset.
+    
     engine.setViewport(VIEW_WIDTH, VIEW_HEIGHT);
     expect(snap(engine).player.x).toBe(x);
   });
@@ -171,7 +171,7 @@ describe("engine setup", () => {
     engine.setViewport(VIEW_WIDTH, 300);
     engine.setViewport(VIEW_WIDTH, VIEW_HEIGHT);
 
-    // The y position is clamped, so the player has to fall back down.
+    
     expect(snap(engine).player.y).toBe(300 - WORLD.groundThickness - PLAYER.height);
     stepFrames(engine, 60);
     expect(snap(engine).player.y).toBe(FLOOR_Y);
@@ -286,7 +286,7 @@ describe("horizontal movement", () => {
     stepFrames(engine, 20);
     expect(snap(engine).player.x).toBe(stopped);
 
-    // Releasing right now walks the other way.
+    
     engine.setDirection("right", false);
     stepFrames(engine, 30);
     expect(snap(engine).player.x).toBeLessThan(stopped);
@@ -372,7 +372,7 @@ describe("jumping", () => {
 
     const ceiling = GROUND_Y - HIGH_BRICK.top + HIGH_BRICK.height;
     expect(top).toBeCloseTo(ceiling, 5);
-    // The character cannot reach the full jump arc in there.
+    
     expect(top).toBeGreaterThan(FLOOR_Y - 100);
   });
 
@@ -396,7 +396,7 @@ describe("jumping", () => {
     expect(snap(engine).player.x).toBeGreaterThan(LOW_BRICK.x);
     expect(snap(engine).player.x).toBeLessThan(LOW_BRICK.x + LOW_BRICK.width);
 
-    // Keep running right until the brick ends, then fall back to the floor.
+    
     stepUntil(engine, () => snap(engine).player.x > LOW_BRICK.x + LOW_BRICK.width, 120);
     stepFrames(engine, 60);
     expect(snap(engine).player.y).toBe(FLOOR_Y);
@@ -412,7 +412,7 @@ describe("jumping", () => {
 
     stepFrames(engine, 33);
     engine.setFaceButton("A", true);
-    stepFrames(engine, 5); // lands now, buffered input still alive
+    stepFrames(engine, 5); 
     expect(snap(engine).player.pose).not.toBe("jump");
 
     engine.update(DT);
@@ -463,7 +463,7 @@ describe("collisions and hazards", () => {
     const engine = createEngine();
     crossFirstPit(engine);
 
-    // Hop over the pipe, then walk back into it from the far side.
+    
     engine.setFaceButton("A", true);
     expect(
       stepUntil(
@@ -572,7 +572,7 @@ describe("collisions and hazards", () => {
     expect(snapshot.best).toBe(snapshot.distance);
     expect(snapshot.cameraX).toBe(WORLD.levelLength - VIEW_WIDTH);
 
-    // Clearing also freezes time.
+    
     const elapsed = snapshot.elapsed;
     stepFrames(engine, 30);
     expect(snap(engine).elapsed).toBe(elapsed);

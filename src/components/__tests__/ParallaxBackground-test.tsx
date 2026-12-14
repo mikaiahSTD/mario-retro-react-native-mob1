@@ -49,7 +49,7 @@ describe("<ParallaxBackground />", () => {
     for (const left of lefts) {
       expect(Number.isFinite(left)).toBe(true);
     }
-    // A negative scroll wraps backwards around the tile.
+    
     expect(lefts[0]).toBeCloseTo(24 - 159.375, 5);
     expect(lefts[1]).toBeCloseTo(24 + 170 - 159.375, 5);
   });
@@ -59,7 +59,7 @@ describe("<ParallaxBackground />", () => {
     const sun = findStyles(treeOf(screen), (style) => style.width === 38)[0];
     const hills = findStyles(treeOf(screen), (style) => style.width === 150);
 
-    // Small viewports pin the sun instead of hiding it under the HUD.
+    
     expect(sun.top).toBe(12);
     expect(hills.length).toBe(Math.ceil(800 / 240) + 2);
   });

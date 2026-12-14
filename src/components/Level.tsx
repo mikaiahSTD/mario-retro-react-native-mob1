@@ -1,7 +1,7 @@
-import { StyleSheet, View } from "react-native";
 import { WORLD } from "@/game/constants";
-import { PALETTE } from "@/theme";
 import { BLOCKS, GOAL_X, GROUND_SEGMENTS, HAZARDS } from "@/game/level";
+import { PALETTE } from "@/theme";
+import { StyleSheet, View } from "react-native";
 
 interface LevelProps {
   cameraX: number;
@@ -12,7 +12,7 @@ interface LevelProps {
 const isVisible = (left: number, width: number, viewWidth: number) =>
   left < viewWidth + 48 && left + width > -48;
 
-/** Floor, blocks, pipes, spikes and the goal flag. */
+
 export default function Level({ cameraX, viewWidth, groundY }: LevelProps) {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">

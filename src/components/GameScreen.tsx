@@ -1,10 +1,13 @@
+import { WORLD } from "@/game/constants";
+import { useGameEngine } from "@/game/useGameEngine";
+import { PALETTE, RETRO_FONT, SHELL } from "@/theme";
 import { useCallback, useState } from "react";
 import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type LayoutChangeEvent,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+    type LayoutChangeEvent,
 } from "react-native";
 import ABBButton from "./ABBButton";
 import DirectionButton from "./DirectionButton";
@@ -13,11 +16,8 @@ import GameOverlay from "./GameOverlay";
 import Level from "./Level";
 import ParallaxBackground from "./ParallaxBackground";
 import Player from "./Player";
-import { WORLD } from "@/game/constants";
-import { PALETTE, RETRO_FONT, SHELL } from "@/theme";
-import { useGameEngine } from "@/game/useGameEngine";
 
-/** The play field keeps the 4:3 shape of a handheld LCD. */
+
 const VIEW_ASPECT = 4 / 3;
 
 /**
@@ -26,13 +26,13 @@ const VIEW_ASPECT = 4 / 3;
  */
 const DEFAULT_PAD_SIZE = 148;
 
-/** Space reserved under the LCD for the hardware caption. */
+
 const CAPTION_HEIGHT = 18;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
 
-/** Largest 4:3 rectangle that fits inside the measured screen area. */
+
 function fitViewport(areaWidth: number, areaHeight: number) {
   const width = Math.max(
     0,
@@ -43,7 +43,7 @@ function fitViewport(areaWidth: number, areaHeight: number) {
   return { width, height: Math.round(width / VIEW_ASPECT) };
 }
 
-/** Handheld shell: status bar, LCD screen and the thumb controls below it. */
+
 export default function GameScreen() {
   const { snapshot, setViewport, pressDirection, pressFaceButton, restart } =
     useGameEngine();
@@ -77,8 +77,8 @@ export default function GameScreen() {
     [setViewport],
   );
 
-  // The shell is measured instead of reading the window: onLayout only runs on
-  // the client, so the server and the hydrating render stay identical.
+  
+  
   const handleDeviceLayout = useCallback((event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     setDevice((current) =>
@@ -88,8 +88,8 @@ export default function GameScreen() {
     );
   }, []);
 
-  // Keep the pad thumb sized while never claiming more than a quarter of the
-  // height, so the screen (and the buttons themselves) always stay on screen.
+  
+  
   const padSize =
     device.width > 0
       ? Math.round(

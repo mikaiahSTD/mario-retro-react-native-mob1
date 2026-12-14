@@ -88,7 +88,7 @@ describe("useGameEngine", () => {
     const frozen = result.current.snapshot;
 
     await advance(10);
-    // Same object, so React skips re-rendering the frozen game tree.
+    
     expect(result.current.snapshot).toBe(frozen);
   });
 
@@ -103,7 +103,7 @@ describe("useGameEngine", () => {
 
     await unmount();
 
-    // The pending frame is cancelled instead of updating a dead hook.
+    
     expect(cancel).toHaveBeenCalled();
     cancel.mockRestore();
   });

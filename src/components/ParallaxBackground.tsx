@@ -1,5 +1,5 @@
-import { StyleSheet, View } from "react-native";
 import { PALETTE } from "@/theme";
+import { StyleSheet, View } from "react-native";
 
 interface ParallaxBackgroundProps {
   cameraX: number;
@@ -12,14 +12,14 @@ const CLOUD_TILE = 170;
 const MOUNTAIN_TILE = 190;
 const HILL_TILE = 240;
 
-/** Repeating layer offset so a tile can be scrolled forever. */
+
 const tileOffsets = (tileWidth: number, viewWidth: number, scroll: number) => {
   const phase = ((scroll % tileWidth) + tileWidth) % tileWidth;
   const count = Math.ceil(viewWidth / tileWidth) + 2;
   return Array.from({ length: count }, (_, index) => index * tileWidth - phase);
 };
 
-/** Sky, clouds, mountains and hills, each scrolling at its own speed. */
+
 export default function ParallaxBackground({
   cameraX,
   viewWidth,

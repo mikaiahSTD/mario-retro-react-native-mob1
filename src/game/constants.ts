@@ -1,4 +1,4 @@
-/** Character physics, expressed in world units per second. */
+
 export const PLAYER = {
   width: 20,
   height: 32,
@@ -15,7 +15,7 @@ export const PLAYER = {
   crouchSpeedFactor: 0.45,
 } as const;
 
-/** World layout and camera tuning. */
+
 export const WORLD = {
   levelLength: 2800,
   groundThickness: 40,

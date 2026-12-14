@@ -1,10 +1,10 @@
 import { PLAYER, WORLD } from "../constants";
 import {
-  BLOCKS,
-  GOAL_X,
-  GROUND_SEGMENTS,
-  HAZARDS,
-  START_X,
+    BLOCKS,
+    GOAL_X,
+    GROUND_SEGMENTS,
+    HAZARDS,
+    START_X,
 } from "../level";
 
 const runJumpAirTime = (2 * PLAYER.runJumpVelocity) / PLAYER.gravity;
@@ -12,7 +12,7 @@ const runJumpReach = PLAYER.runSpeed * runJumpAirTime;
 const runJumpHeight =
   (PLAYER.runJumpVelocity * PLAYER.runJumpVelocity) / (2 * PLAYER.gravity);
 
-/** True when x lies on a solid stretch of floor. */
+
 const onGround = (x: number, width: number) =>
   GROUND_SEGMENTS.some(
     (segment) => x >= segment.x && x + width <= segment.x + segment.width,
@@ -44,8 +44,8 @@ describe("level layout", () => {
       const pit = current.x - (previous.x + previous.width);
 
       expect(pit).toBeGreaterThan(0);
-      // The player takes off with their right foot on the edge and has to
-      // reach the far side, so the gap plus their body must fit the jump.
+      
+      
       expect(pit + PLAYER.width).toBeLessThan(runJumpReach);
     }
   });

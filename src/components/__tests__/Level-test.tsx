@@ -1,8 +1,8 @@
+import { GOAL_X } from "@/game/level";
+import { PALETTE } from "@/theme";
 import { render } from "@testing-library/react-native";
 import type { ViewStyle } from "react-native";
 import Level from "../Level";
-import { PALETTE } from "@/theme";
-import { GOAL_X } from "@/game/level";
 import { countNodes, findStyles, treeOf } from "./json";
 
 const GROUND_Y = 560;
@@ -38,7 +38,7 @@ describe("<Level />", () => {
     expect(findStyles(tree, (style) => style.backgroundColor === PALETTE.brick)).toHaveLength(0);
     expect(findStyles(tree, (style) => style.borderLeftWidth === 5)).toHaveLength(0);
 
-    // The flag is drawn unconditionally, even off screen.
+    
     expect(findStyles(tree, (style) => style.width === 26)[0].left).toBe(GOAL_X - 3000);
     expect(countNodes(tree)).toBe(5);
   });
@@ -57,7 +57,7 @@ describe("<Level />", () => {
     const pipes = findStyles(tree, (style) => style.width === 52);
     expect(pipes).toHaveLength(2);
 
-    // The first spike field is made of four triangles.
+    
     const spikes = findStyles(tree, (style) => style.borderLeftWidth === 5);
     expect(spikes).toHaveLength(4);
     expect(spikes[0].borderBottomWidth).toBe(16);

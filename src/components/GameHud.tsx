@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
 import { PALETTE, RETRO_FONT } from "@/theme";
+import { StyleSheet, Text, View } from "react-native";
 
 interface GameHudProps {
   distance: number;
@@ -7,7 +7,7 @@ interface GameHudProps {
   elapsed: number;
 }
 
-/** Arcade style score readouts drawn on top of the play field. */
+
 export default function GameHud({ distance, best, elapsed }: GameHudProps) {
   return (
     <View style={styles.hud} pointerEvents="none">

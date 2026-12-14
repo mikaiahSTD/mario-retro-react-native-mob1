@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 
-/** Shared retro palette used by the world, the character and the on-screen controls. */
+
 export const PALETTE = {
   sky: "#4c8bf5",
   skyHaze: "#8ec2ff",
@@ -41,24 +41,24 @@ export const PALETTE = {
  * palette so the plastic body can stay neutral while the world is colourful.
  */
 export const SHELL = {
-  /** Page behind the device. */
+  
   backdrop: "#05080f",
-  /** Device body. */
+  
   body: "#101a2e",
   bodyEdge: "#26324d",
-  /** Dark frame holding the screen. */
+  
   screenFrame: "#03060d",
   screenEdge: "#1c2740",
   caption: "#6b7a99",
-  /** D-pad slab and its pressed highlight. */
+  
   pad: "#1b2740",
   padTop: "#2c3d5e",
   padEdge: "#070c17",
   padPressed: "rgba(148, 197, 255, 0.22)",
-  /** Round A/B buttons. */
+  
   faceEdge: "#080d18",
   faceShadow: "#04070e",
-  /** Power LED. */
+  
   ledOn: "#5df28c",
   ledError: "#ff6b5e",
   ledClear: "#ffd34d",
@@ -66,7 +66,7 @@ export const SHELL = {
   brandMuted: "#7d8bab",
 } as const;
 
-/** Monospace stack that gives the HUD its arcade look. */
+
 export const RETRO_FONT = Platform.select({
   ios: "Courier New",
   android: "monospace",

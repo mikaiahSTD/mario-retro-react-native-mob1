@@ -1,11 +1,11 @@
+import type { Direction } from "@/game/types";
+import { SHELL } from "@/theme";
 import { memo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { SHELL } from "@/theme";
-import type { Direction } from "@/game/types";
 
 interface DirectionButtonProps {
   onDirectionChange?: (direction: Direction, pressed: boolean) => void;
-  /** Width and height of the plastic cross. */
+  
   size?: number;
 }
 
@@ -42,7 +42,7 @@ function DirectionButton({
 
   return (
     <View style={[styles.pad, { width: size, height: size }]}>
-      {/* A slightly larger dark cross peeking out gives the slab an edge. */}
+      {}
       <View
         style={[
           styles.outline,
@@ -67,7 +67,7 @@ function DirectionButton({
           },
         ]}
       />
-      {/* Two overlapping bars make the plus shape; the arms sit on top. */}
+      {}
       <View
         style={[
           styles.slab,

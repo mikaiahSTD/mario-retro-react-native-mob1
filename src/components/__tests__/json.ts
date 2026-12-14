@@ -1,5 +1,5 @@
-import { StyleSheet, type ViewStyle } from "react-native";
 import type { render } from "@testing-library/react-native";
+import { StyleSheet, type ViewStyle } from "react-native";
 
 export type JsonTree = {
   props: Record<string, unknown>;
@@ -17,7 +17,7 @@ export function treeOf(screen: Screen): JsonTree {
   return tree as unknown as JsonTree;
 }
 
-/** Every node whose flattened style matches the predicate. */
+
 export function findStyles(
   root: JsonTree,
   predicate: (style: ViewStyle) => boolean,
@@ -34,7 +34,7 @@ export function findStyles(
   return matches;
 }
 
-/** Number of rendered host views, useful to check culling. */
+
 export function countNodes(root: JsonTree): number {
   let total = 1;
   for (const child of root.children ?? []) {

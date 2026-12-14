@@ -1,12 +1,12 @@
 import { PLAYER, WORLD } from "./constants";
 import { BLOCKS, GOAL_X, GROUND_SEGMENTS, HAZARDS, START_X } from "./level";
 import type {
-  Direction,
-  FaceButton,
-  GameSnapshot,
-  GameStatus,
-  PlayerPose,
-  Rect,
+    Direction,
+    FaceButton,
+    GameSnapshot,
+    GameStatus,
+    PlayerPose,
+    Rect,
 } from "./types";
 
 const clamp = (value: number, min: number, max: number) =>
@@ -26,14 +26,14 @@ const overlaps = (a: Rect, b: Rect) =>
   a.y < b.y + b.height &&
   a.y + a.height > b.y;
 
-/** Tolerance used by the swept collision helpers to absorb float rounding. */
+
 const EPSILON = 0.5;
 
-/** True when the vertical spans of the character and a solid intersect. */
+
 const overlapsVertically = (y: number, height: number, solid: Rect) =>
   y < solid.y + solid.height && y + height > solid.y;
 
-/** True when the horizontal spans of the character and a solid intersect. */
+
 const overlapsHorizontally = (x: number, width: number, solid: Rect) =>
   x < solid.x + solid.width && x + width > solid.x;
 
@@ -147,7 +147,7 @@ export function createGameEngine(): GameEngine {
     buildSolids();
 
     if (hadViewport) {
-      // Keep the character above the floor when the viewport is resized.
+      
       state.y = Math.min(state.y, state.groundY - PLAYER.height);
     } else {
       placeOnGround();
@@ -213,7 +213,7 @@ export function createGameEngine(): GameEngine {
     const running = input.b;
     const crouching = input.down && state.onGround;
 
-    // --- horizontal movement -------------------------------------------------
+    
     const direction = (input.right ? 1 : 0) - (input.left ? 1 : 0);
     const maxSpeed =
       (running ? PLAYER.runSpeed : PLAYER.walkSpeed) *
@@ -233,7 +233,7 @@ export function createGameEngine(): GameEngine {
       state.vx = moveTowards(state.vx, 0, PLAYER.friction * dt);
     }
 
-    // --- jump & gravity ------------------------------------------------------
+    
     state.coyote = state.onGround
       ? PLAYER.coyoteTime
       : Math.max(0, state.coyote - dt);
@@ -252,8 +252,8 @@ export function createGameEngine(): GameEngine {
       state.jumpBuffer = 0;
     }
 
-    // --- horizontal collision ------------------------------------------------
-    // Swept test: the character stops on the first face it actually reaches.
+    
+    
     const oldLeft = state.x;
     const oldRight = state.x + PLAYER.width;
     state.x += state.vx * dt;
@@ -285,8 +285,8 @@ export function createGameEngine(): GameEngine {
       }
     }
 
-    // --- vertical collision --------------------------------------------------
-    // Swept test as well, so a fast fall can never skip a thin block.
+    
+    
     const oldTop = state.y;
     const oldBottom = state.y + PLAYER.height;
     state.y += state.vy * dt;
@@ -320,7 +320,7 @@ export function createGameEngine(): GameEngine {
       }
     }
 
-    // --- world events --------------------------------------------------------
+    
     for (const hazard of HAZARDS) {
       const spike: Rect = {
         x: hazard.x,
@@ -342,7 +342,7 @@ export function createGameEngine(): GameEngine {
       finish("clear");
     }
 
-    // --- camera, pose & animation -------------------------------------------
+    
     const maxCamera = Math.max(0, WORLD.levelLength - state.viewWidth);
     state.cameraX = clamp(
       state.x - state.viewWidth * WORLD.cameraAnchor,

@@ -1,11 +1,11 @@
+import type { FaceButton } from "@/game/types";
+import { PALETTE, SHELL } from "@/theme";
 import { memo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { PALETTE, SHELL } from "@/theme";
-import type { FaceButton } from "@/game/types";
 
 interface ABBButtonProps {
   onFaceChange?: (button: FaceButton, pressed: boolean) => void;
-  /** Diameter of each round button. */
+  
   size?: number;
 }
 

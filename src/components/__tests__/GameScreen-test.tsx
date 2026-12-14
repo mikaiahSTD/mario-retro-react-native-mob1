@@ -91,7 +91,7 @@ describe("<GameScreen />", () => {
     await layout(screen, 800, 300);
     expect(viewportStyle(screen)).toMatchObject({ width: 376, height: 282 });
 
-    // A repeated layout with the same size must be a no-op.
+    
     await layout(screen, 800, 300);
     expect(viewportStyle(screen)).toMatchObject({ width: 376, height: 282 });
 
@@ -102,21 +102,21 @@ describe("<GameScreen />", () => {
   test("scales the controls to the measured device", async () => {
     const screen = await render(<GameScreen />);
 
-    // Before measuring, the shell uses the hydration-safe default size.
+    
     expect(armWidth(screen, "Move up")).toBeCloseTo(148 / 3, 5);
     expect(screen.queryByTestId("speaker")).toBeNull();
 
     await deviceLayout(screen, 300, 640);
-    // 300 * 0.4 = 120, above the 116 floor; the speaker hides on narrow shells.
+    
     expect(armWidth(screen, "Move up")).toBeCloseTo(40, 5);
     expect(screen.queryByTestId("speaker")).toBeNull();
 
     await deviceLayout(screen, 400, 800);
-    // 400 * 0.4 = 160, below the 176 cap.
+    
     expect(armWidth(screen, "Move up")).toBeCloseTo(160 / 3, 5);
     expect(screen.getByTestId("speaker")).toBeTruthy();
 
-    // A repeated measurement with the same size must be a no-op.
+    
     await deviceLayout(screen, 400, 800);
     expect(armWidth(screen, "Move up")).toBeCloseTo(160 / 3, 5);
   });
@@ -172,7 +172,7 @@ describe("<GameScreen />", () => {
     expect(screen.getByText("PRESS A OR TAP TO RETRY")).toBeTruthy();
 
     await fireEvent(screen.getByLabelText("Button A"), "pressIn");
-    // The engine restarts at once; the next animation frame repaints it.
+    
     await advance(1);
 
     expect(screen.queryByText("GAME OVER")).toBeNull();

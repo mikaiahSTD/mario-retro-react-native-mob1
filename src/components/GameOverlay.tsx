@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { PALETTE, RETRO_FONT } from "@/theme";
 import type { GameStatus } from "@/game/types";
+import { PALETTE, RETRO_FONT } from "@/theme";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 interface GameOverlayProps {
   status: GameStatus;
@@ -10,7 +10,7 @@ interface GameOverlayProps {
   onRestart: () => void;
 }
 
-/** End of run screen, also used to restart the course. */
+
 export default function GameOverlay({
   status,
   distance,

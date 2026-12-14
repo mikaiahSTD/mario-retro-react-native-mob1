@@ -75,7 +75,7 @@ describe("<ABBButton />", () => {
       treeOf(screen),
       (style) => style.top === 0 || style.top === 56,
     );
-    // A high on the right, B low on the left.
+    
     expect(slots).toEqual([
       expect.objectContaining({ left: 80, top: 0 }),
       expect.objectContaining({ left: 0, top: 56 }),

@@ -21,8 +21,8 @@ export function useGameEngine() {
       lastTime = now;
       engine.update(dt);
       const next = engine.getSnapshot();
-      // Once the run is over the snapshot no longer changes, so keep the
-      // previous object and skip the whole view tree re-rendering every frame.
+      
+      
       setSnapshot((current) =>
         current.status !== "playing" && current.status === next.status
           ? current
